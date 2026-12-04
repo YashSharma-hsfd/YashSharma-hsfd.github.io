@@ -1,0 +1,380 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Fonts: the @font-face rules live in app/fonts.ts and are inlined into <head>
+   by root.tsx, so the browser knows the faces at parse time (before any JS,
+   even on the dev server) and the preload is the request the face uses. */
+
+/* ------------------------------------------------------------------
+   Precision instrument.
+   Near-monochrome neutrals with a faint cool cast, one cobalt signal
+   colour reserved for state and the single most important data mark,
+   hairline borders, 4px radii, monospace for anything measured.
+   Dark is authored, not inverted: surfaces lift instead of borders
+   darkening, and the signal colour brightens to hold contrast.
+   ------------------------------------------------------------------ */
+
+@theme inline {
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-heading: var(--font-sans);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-signal: var(--signal);
+  --color-signal-foreground: var(--signal-foreground);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --radius: 0.25rem;
+
+  --background: oklch(0.99 0.002 250);
+  --foreground: oklch(0.17 0.012 260);
+  --card: oklch(0.985 0.002 250);
+  --card-foreground: var(--foreground);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.2 0.012 260);
+  --primary-foreground: oklch(0.985 0.002 250);
+  --secondary: oklch(0.955 0.004 250);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.96 0.004 250);
+  --muted-foreground: oklch(0.49 0.014 260);
+  --accent: oklch(0.955 0.004 250);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.56 0.22 27);
+  --border: oklch(0.895 0.007 250);
+  --input: oklch(0.895 0.007 250);
+  --signal: oklch(0.54 0.2 258);
+  --signal-foreground: oklch(0.99 0.002 250);
+  --ring: var(--signal);
+
+  --chart-1: var(--signal);
+  --chart-2: oklch(0.55 0.012 260);
+  --chart-3: oklch(0.72 0.01 260);
+  --chart-4: oklch(0.4 0.012 260);
+  --chart-5: oklch(0.85 0.006 250);
+
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+.dark {
+  --background: oklch(0.145 0.008 260);
+  --foreground: oklch(0.945 0.005 250);
+  --card: oklch(0.17 0.008 260);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.19 0.008 260);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.945 0.005 250);
+  --primary-foreground: oklch(0.16 0.008 260);
+  --secondary: oklch(0.215 0.008 260);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.205 0.008 260);
+  --muted-foreground: oklch(0.67 0.012 260);
+  --accent: oklch(0.215 0.008 260);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.68 0.19 24);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 13%);
+  --signal: oklch(0.73 0.16 252);
+  --signal-foreground: oklch(0.14 0.008 260);
+  --ring: var(--signal);
+
+  --chart-1: var(--signal);
+  --chart-2: oklch(0.7 0.012 260);
+  --chart-3: oklch(0.5 0.01 260);
+  --chart-4: oklch(0.82 0.008 250);
+  --chart-5: oklch(0.32 0.008 260);
+
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/60;
+  }
+  html {
+    @apply font-sans antialiased;
+    font-optical-sizing: auto;
+    text-rendering: optimizeLegibility;
+    scrollbar-color: color-mix(in oklch, var(--foreground) 22%, transparent) transparent;
+    scrollbar-width: thin;
+  }
+  body {
+    @apply bg-background text-foreground;
+    caret-color: var(--signal);
+  }
+  ::selection {
+    background: color-mix(in oklch, var(--signal) 28%, transparent);
+    color: var(--foreground);
+  }
+  :focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  a {
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 1px;
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading font-medium tracking-tight;
+    text-wrap: balance;
+  }
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}
+@utility measure {
+  max-width: 68ch;
+}
+@utility measure-wide {
+  max-width: 78ch;
+}
+
+/* One authored entrance for a page's primary content. Opacity and transform
+   only: animating filter on large text makes Chrome re-rasterise it when the
+   filter is removed, which shows as a flicker at the end of the animation. */
+@utility rise {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: rise 0.8s var(--ease-out-expo) both;
+    animation-delay: var(--rise-delay, 0ms);
+  }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ------------------------------------------------------------------
+   View transitions. Two kinds share the API:
+   - navigation (default): the masthead holds still, the content
+     crosses with a short fade and a few pixels of lift;
+   - theme switch (html[data-vt="theme"], set by the provider just
+     before the switch): the whole document, masthead included, is
+     revealed by a wipe from the bottom-left corner to the top-right.
+   ------------------------------------------------------------------ */
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-old(masthead),
+::view-transition-new(masthead) {
+  mix-blend-mode: normal;
+}
+
+/* navigation */
+.masthead { view-transition-name: masthead; }
+::view-transition-old(masthead),
+::view-transition-new(masthead) { animation: none; }
+::view-transition-old(root) {
+  animation: nav-out 0.16s cubic-bezier(0.4, 0, 1, 1) both;
+}
+::view-transition-new(root) {
+  animation: nav-in 0.34s var(--ease-out-expo) both;
+}
+@keyframes nav-out {
+  to { opacity: 0; transform: translateY(-4px); }
+}
+@keyframes nav-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+/* theme switch */
+html[data-vt="theme"] .masthead { view-transition-name: none; }
+html[data-vt="theme"]::view-transition-old(root) {
+  animation: none;
+  z-index: 1;
+}
+html[data-vt="theme"]::view-transition-new(root) {
+  z-index: 2;
+  animation: theme-wipe 0.7s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes theme-wipe {
+  from { clip-path: polygon(0 100%, 0 100%, 0 100%); }
+  to   { clip-path: polygon(0 100%, 300% 100%, 0 -200%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; }
+}
+
+/* ------------------------------------------------------------------
+   Instrument cursor. html.has-cursor is set by the inline init script,
+   never after paint. The two elements are fixed, contained and blended
+   individually so their per-frame transforms invalidate only themselves.
+   ------------------------------------------------------------------ */
+html.has-cursor,
+html.has-cursor a,
+html.has-cursor button,
+html.has-cursor [role="button"] {
+  cursor: none;
+}
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  border-radius: 9999px;
+  mix-blend-mode: difference;
+  contain: layout style paint;
+  will-change: transform;
+  opacity: 0;
+  transition: opacity 0.2s;
+  display: none;
+}
+html.has-cursor .cursor-dot,
+html.has-cursor .cursor-ring { display: block; }
+.cursor-dot[data-on="true"],
+.cursor-ring[data-on="true"] { opacity: 1; }
+.cursor-dot {
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  background: #fff;
+}
+/* The outer ring is positioned by JS (translate only). The shape inside is
+   what grows and shrinks, via transform: scale, so no layout property animates. */
+.cursor-ring {
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+}
+.cursor-ring-shape {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1px solid #fff;
+  transform: scale(1);
+  transition: transform 0.25s var(--ease-out-expo), border-color 0.2s;
+}
+.cursor-ring[data-hot="true"] .cursor-ring-shape {
+  transform: scale(1.54);
+  border-color: rgb(255 255 255 / 0.6);
+}
+.cursor-ring[data-down="true"] .cursor-ring-shape {
+  transform: scale(0.7);
+}
+
+/* ------------------------------------------------------------------
+   Hover. Buttons fill with the signal colour in a diagonal sweep from
+   the left, the same gesture as the theme wipe; nav links draw an
+   underline from the left. Both settle back the way they came.
+   ------------------------------------------------------------------ */
+.btn-sweep {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color 0.25s, border-color 0.25s, transform 0.25s var(--ease-out-expo);
+}
+.btn-sweep::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background: var(--signal);
+  transform: translateX(-104%) skewX(-14deg);
+  transform-origin: left center;
+  transition: transform 0.42s var(--ease-out-expo);
+}
+.btn-sweep:hover,
+.btn-sweep:focus-visible {
+  color: var(--signal-foreground);
+  border-color: var(--signal);
+}
+.btn-sweep:hover::before,
+.btn-sweep:focus-visible::before {
+  transform: translateX(0) skewX(0);
+}
+.btn-sweep:active { transform: translateY(1px); }
+.btn-sweep svg { transition: transform 0.3s var(--ease-out-expo); }
+.btn-sweep:hover svg { transform: translate(2px, -2px); }
+.btn-sweep[aria-disabled="true"]::before { display: none; }
+
+.nav-link {
+  background-image: linear-gradient(var(--signal), var(--signal));
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  background-position: 0 calc(100% - 2px);
+  transition: background-size 0.3s var(--ease-out-expo), color 0.2s;
+}
+.nav-link:hover,
+.nav-link[aria-current="page"] { background-size: 100% 1px; }
+
+/* Prose: long-form project and writing pages. */
+.prose-site {
+  @apply text-[15.5px] leading-[1.7] text-foreground/90;
+}
+.prose-site > * + * { margin-top: 1.1em; }
+.prose-site > h2 { @apply mt-14 mb-3 text-[1.35rem] leading-tight; }
+.prose-site > h2:first-child { @apply mt-0; }
+.prose-site > h3 { @apply mt-9 mb-2 text-[1.05rem]; }
+.prose-site p, .prose-site ul, .prose-site ol { @apply measure; }
+.prose-site ul { @apply list-disc pl-5; }
+.prose-site ol { @apply list-decimal pl-5; }
+.prose-site li + li { margin-top: 0.35em; }
+.prose-site li::marker { @apply text-muted-foreground; }
+.prose-site strong { @apply font-semibold text-foreground; }
+.prose-site em { @apply italic; }
+.prose-site a:not([data-slot="link-button"]) { @apply text-foreground underline decoration-border hover:decoration-signal transition-colors; }
+.prose-site code { @apply font-mono text-[0.86em] bg-muted px-1.5 py-0.5 rounded-sm; }
