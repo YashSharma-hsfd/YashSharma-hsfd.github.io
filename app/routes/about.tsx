@@ -22,7 +22,7 @@ export default function About() {
     <>
       <PageHeader
         title={profile.name}
-        summary="I am reading for an MSc in Data Science at Hochschule Fulda, with a computer science engineering degree behind it and two machine learning internships along the way."
+        summary="I am pursuing an MSc in Data Science at Hochschule Fulda, with a computer science engineering degree behind it and two machine learning internships along the way."
       />
 
       <Prose>
