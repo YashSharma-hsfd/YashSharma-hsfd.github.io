@@ -170,8 +170,7 @@ export default function PortfolioOptimisation() {
           <p>
             This was a two-person project. The portfolio optimisation described on this page is my
             section of the report. The Bayesian network models and the genetic-algorithm factor
-            selection covered elsewhere in the same report were built by{" "}
-            <strong>Avishkar Sanjay Potale</strong>.
+            selection covered elsewhere in the same report were built by my teammate.
           </p>
         </Callout>
       </Prose>
