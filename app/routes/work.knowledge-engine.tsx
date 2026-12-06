@@ -156,9 +156,8 @@ export default function KnowledgeEngine() {
 
         <Callout label="Credit">
           <p>
-            A hackathon team project. The repository is under{" "}
-            <strong>Avishkar Sanjay Potale</strong>'s name, who led the retrieval and serving
-            layers.
+            A hackathon team project. A teammate led the retrieval and serving layers
+            and hosts the repository.
           </p>
         </Callout>
 
