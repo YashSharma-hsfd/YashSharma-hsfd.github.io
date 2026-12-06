@@ -22,7 +22,7 @@ export function meta(_: Route.MetaArgs) {
 }
 
 const record = [
-  { k: "Reading", v: "MSc Data Science" },
+  { k: "Pursuing", v: "MSc Data Science" },
   { k: "At", v: "Hochschule Fulda" },
   { k: "Since", v: "Apr 2025", mono: true },
   { k: "Before", v: "BTech CSE, RTU" },
