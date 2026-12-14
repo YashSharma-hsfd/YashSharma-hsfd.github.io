@@ -11,7 +11,7 @@ export function meta(_: Route.MetaArgs) {
     {
       name: "description",
       content:
-        "Short analyses and worked problems: wellbeing data, collinearity, reproducibility, and a paper reproduction.",
+        "Short analyses of sleep and anxiety, and of how test-set resampling changes a bank-marketing CNN’s results.",
     },
   ]
 }

@@ -13,26 +13,26 @@ export function meta(_: Route.MetaArgs) {
     {
       name: "description",
       content:
-        "A short analysis of a wellbeing dataset covering 11,000 people: what sleep and caffeine actually predict, and what they do not.",
+        "An analysis of 11,000 wellbeing records, comparing anxiety scores across sleep and caffeine groups and examining the limits of the treatment data.",
     },
   ]
 }
 
 const correlations = [
-  { pair: "Anxiety level → wellness score", r: "−0.83" },
-  { pair: "Stress level → wellness score", r: "−0.69" },
-  { pair: "Stress level → anxiety level", r: "+0.67" },
-  { pair: "Therapy sessions per month → anxiety level", r: "+0.52" },
-  { pair: "Caffeine dosage per day → wellness score", r: "−0.52" },
-  { pair: "Sleep hours → wellness score", r: "+0.50" },
-  { pair: "Sleep hours → anxiety level", r: "−0.49" },
+  { pair: "Anxiety level and wellness score", r: "−0.83" },
+  { pair: "Stress level and wellness score", r: "−0.69" },
+  { pair: "Stress level and anxiety level", r: "+0.67" },
+  { pair: "Therapy sessions per month and anxiety level", r: "+0.52" },
+  { pair: "Daily caffeine intake and wellness score", r: "−0.52" },
+  { pair: "Sleep hours and wellness score", r: "+0.50" },
+  { pair: "Sleep hours and anxiety level", r: "−0.49" },
 ]
 
 const sleepBands = [
-  { band: "Very low, ≤ 5 h", anxiety: "7.14", stress: "7.75" },
-  { band: "Low, 5–6 h", anxiety: "4.27", stress: "5.89" },
-  { band: "Moderate, 6–7 h", anxiety: "3.50", stress: "5.51" },
-  { band: "High, > 7 h", anxiety: "3.24", stress: "5.59" },
+  { band: "≤ 5 h", anxiety: 7.14 },
+  { band: "5–6 h", anxiety: 4.27 },
+  { band: "6–9 h", anxiety: 3.41 },
+  { band: "> 9 h", anxiety: 3.06 },
 ]
 
 const interaction = [
@@ -47,8 +47,8 @@ export default function AnxietyLifestyle() {
     <>
       <PageHeader
         back={{ to: "/writing", label: "All writing" }}
-        title="What 11,000 people can tell you about sleep, caffeine and anxiety"
-        summary="Four questions written down before touching the data, so that the answers could disagree with me. Three of them behaved. One did not."
+        title="Sleep, caffeine and anxiety in 11,000 records"
+        summary="Average anxiety was 7.14 out of 10 among those who slept five hours or less, versus 3.06 among those who slept more than nine hours. How much sleep contributed to that gap remains open."
         meta={[
           { label: "Sample", value: "11,000 individuals · 17 variables", mono: true },
           { label: "Age range", value: "18–64, mean 40.2", mono: true },
@@ -65,14 +65,39 @@ export default function AnxietyLifestyle() {
       />
 
       <Prose>
+        <figure
+          aria-labelledby="sleep-chart-title"
+          className="rounded-sm border bg-card px-4 py-4 sm:px-6 sm:py-5"
+        >
+          <figcaption id="sleep-chart-title" className="mb-4 text-sm font-medium">
+            Mean anxiety score by hours of sleep
+          </figcaption>
+          <dl className="m-0 space-y-3">
+            {sleepBands.map(({ band, anxiety }) => (
+              <div key={band} className="grid grid-cols-[4rem_minmax(0,1fr)] items-center gap-3">
+                <dt className="text-sm text-muted-foreground">{band}</dt>
+                <dd className="m-0 grid grid-cols-[minmax(0,1fr)_5.25rem] items-center gap-3">
+                  <div aria-hidden="true" className="h-2.5 rounded-sm bg-muted">
+                    <div className="h-full rounded-sm bg-signal" style={{ width: `${anxiety * 10}%` }} />
+                  </div>
+                  <span className="text-right font-mono text-xs tnum">{anxiety.toFixed(2)} / 10</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-4 text-xs text-muted-foreground">
+            Sleep bands and means are from slide 3. Group counts are unavailable.
+          </p>
+        </figure>
+
         <h2>The shape of the data</h2>
         <p>
           Eleven thousand people, aged 18 to 64, each with self-reported sleep, caffeine intake,
           physical activity, stress, anxiety and an overall wellness score, plus flags for smoking,
           medication, therapy attendance, family history and recent life events. Before any
-          modelling, the variables were sorted by type, because the right correlation statistic
-          depends on it: Pearson for the continuous pairs, point-biserial where one side is a yes/no
-          flag, and chi-square for two categoricals.
+          modelling, I used Pearson correlation for continuous pairs, point-biserial correlation
+          where one variable was a yes/no flag, and chi-square tests for pairs of categorical
+          variables. The original dataset source is undocumented in the available materials.
         </p>
 
         <Figure
@@ -82,10 +107,8 @@ export default function AnxietyLifestyle() {
         />
 
         <p>
-          The correlation matrix tells most of the story on its own. Anxiety and the wellness
-          score move together at −0.83, which is strong enough that the two are close to measuring
-          opposite ends of the same thing. Stress and anxiety sit at 0.67. Sleep and wellness at
-          0.50.
+          Anxiety and wellness scores have the strongest correlation among the pairs shown
+          (r = −0.83). Stress and anxiety correlate at +0.67, and sleep and wellness at +0.50.
         </p>
 
         <MetricTable
@@ -94,42 +117,30 @@ export default function AnxietyLifestyle() {
             { key: "r", label: "r", align: "right" },
           ]}
           rows={correlations}
-          caption="Selected pairwise correlations, all significant at p < 0.001 on n = 11,000. Nothing here is causal; it is the map that decided which questions were worth regressing."
+          caption="Selected pairwise correlations (n = 11,000, p < 0.001 for each pair)."
         />
 
-        <h2>Q1 · Does more sleep mean less anxiety?</h2>
+        <h2>Q1 · How do anxiety scores vary with sleep duration?</h2>
         <p>
-          Expectation going in: yes. The data agrees, and it is the strongest lifestyle effect in the
-          set. Sleep correlates with anxiety at −0.49, and a regression of anxiety on sleep duration
-          accounts for <strong>24.4%</strong> of the variance in anxiety scores, with a coefficient of
-          −0.85 per hour.
+          Sleep duration correlates with anxiety at −0.49. In a simple regression, sleep duration
+          accounts for <strong>24.4%</strong> of the variation in anxiety scores. A two-hour
+          difference in sleep corresponds to a <strong>1.71-point</strong> difference in fitted
+          anxiety scores, with lower scores at longer sleep durations.
         </p>
         <p>
-          In the units people actually think in: two extra hours of sleep is associated with an
-          anxiety score lower by about <strong>1.71</strong>. Banding the sample by sleep makes the
-          size of it plain.
+          The shortest and longest sleep groups differ by 4.08 points in mean anxiety. The
+          difference in mean stress is smaller, from 7.75 to 5.52.
         </p>
 
-        <MetricTable
-          columns={[
-            { key: "band", label: "Sleep" },
-            { key: "anxiety", label: "Mean anxiety", align: "right" },
-            { key: "stress", label: "Mean stress", align: "right" },
-          ]}
-          rows={sleepBands}
-          highlight={(r) => r.band.startsWith("Very low")}
-          caption="Mean anxiety falls by more than half, 7.14 to 3.24, between the shortest and longest sleepers. Stress moves the same way but far less, which is its own small finding: sleep is much more tightly tied to anxiety than to stress here."
-        />
-
-        <h2>Q2 · Does caffeine make it worse?</h2>
+        <h2>Q2 · How do anxiety scores vary with caffeine intake?</h2>
         <p>
-          Also yes, but considerably weaker than sleep. Caffeine correlates with anxiety at +0.35 and
-          explains <strong>12.3%</strong> of the variance, about half of what sleep manages. Per 100mg
-          of additional daily caffeine, roughly one strong cup, anxiety scores rise by about 0.51.
+          Daily caffeine intake correlates with anxiety at +0.35. In a separate regression, it
+          accounts for <strong>12.3%</strong> of the variation in anxiety scores. A difference of
+          100 mg per day corresponds to a 0.51-point higher fitted anxiety score.
         </p>
         <p>
-          The more useful result is the interaction. Caffeine barely matters for people who sleep
-          well, and matters a great deal for people who do not.
+          The gap in mean anxiety between the very-high- and low-caffeine groups was larger among
+          shorter sleepers in this sample.
         </p>
 
         <MetricTable
@@ -139,52 +150,41 @@ export default function AnxietyLifestyle() {
           ]}
           rows={interaction}
           highlight={(r) => r.anxiety === "8.25"}
-          caption="Mean anxiety by sleep and caffeine band. The same very high caffeine intake sits at 3.53 for long sleepers and 8.25 for short sleepers. If you are going to fix one thing, it is not the coffee."
+          caption="Mean anxiety by sleep and caffeine group. The very-high-caffeine group averaged 8.25 among shorter sleepers and 3.53 among longer sleepers."
         />
 
         <h2>Q3 · Do therapy and medication help?</h2>
-        <p>This is the question the data cannot answer, and saying so is the correct result.</p>
         <p>
-          Therapy sessions per month correlate <em>positively</em> with anxiety, at +0.52, and people
-          on medication average 4.05 against 3.81 for people who are not. Read naively, that says
-          treatment makes anxiety worse. What it actually reflects is that people with higher anxiety
-          seek treatment, which is the reverse causal direction.
+          Therapy sessions per month correlate with anxiety at +0.52. Mean anxiety is 4.05 in the
+          medication group and 3.81 in the group without medication. One possible explanation is
+          that people with higher anxiety were more likely to seek or receive treatment.
         </p>
 
         <Callout label="Why this stops here">
           <p>
-            Estimating whether treatment helps requires either a randomised assignment or a causal
-            design that handles selection into treatment. This dataset is cross-sectional and
-            observational, with no baseline severity recorded before treatment started. No amount of
-            additional regression fixes that. The honest output is the question, not an answer.
+            The dataset captures a single point in time and lacks pre-treatment anxiety scores.
+            Estimating the effect of treatment would require a study that accounts for how people
+            enter treatment, such as a randomised trial.
           </p>
         </Callout>
 
-        <h2>Q4 · Who is anxious despite doing everything right?</h2>
+        <h2>Q4 · How common was high anxiety in the selected lifestyle group?</h2>
         <p>
-          The interesting one. Filtering for people with good sleep, low caffeine and regular physical
-          activity still leaves <strong>303 people</strong>, about 38% of that group, reporting high
-          anxiety. Lifestyle is not the whole story for them.
+          Among people in the longer-sleep, low-caffeine and regular-activity group,{" "}
+          <strong>303 people</strong> had an anxiety score of 4 or higher, about 38% of that group.
         </p>
         <p>
-          What separates them is largely <strong>family history</strong>, present in 58% of the
-          resistant group against 47% of the responsive one, and <strong>recent life events</strong>.
-          Neither is a variable that sleep hygiene touches. For anyone tempted to read the first two
-          findings as a prescription, this is the corrective: the lifestyle levers are real and they
-          are also nowhere near sufficient.
+          Within that group, 58% of people with higher anxiety reported a family history, compared
+          with 47% of those with lower anxiety. Recent life events were also more common among
+          those with higher scores.
         </p>
 
-        <h2>A note on reading any of this</h2>
+        <h2>What this analysis can tell us</h2>
         <p>
-          Every relationship above is observational and self-reported. "Two hours of sleep is
-          associated with 1.71 less anxiety" is a statement about a regression line through a
-          cross-section, not a promise about what happens if a given person sleeps longer tonight.
-          Anxious people sleep badly, which is the same correlation running the other way, and this
-          data cannot separate the two directions.
-        </p>
-        <p>
-          An R² of 0.244 also means roughly three quarters of the variation in anxiety is explained by
-          something other than sleep. Q4 is the part of the analysis that takes that seriously.
+          The comparisons are based on self-reported data collected at one point in time. Shorter
+          sleep could contribute to higher anxiety, higher anxiety could affect sleep, or other
+          factors could influence both. The sleep-only model leaves roughly three quarters of the
+          variation in anxiety scores unaccounted for.
         </p>
       </Prose>
     </>

@@ -5,6 +5,7 @@ export default [
   route("about", "routes/about.tsx"),
   route("writing", "routes/writing.tsx"),
   route("writing/anxiety-lifestyle", "routes/writing.anxiety-lifestyle.tsx"),
+  route("writing/cnn-reproduction", "routes/writing.cnn-reproduction.tsx"),
   route("work/knowledge-engine", "routes/work.knowledge-engine.tsx"),
   route("work/laser-correction", "routes/work.laser-correction.tsx"),
   route("work/portfolio-optimisation", "routes/work.portfolio-optimisation.tsx"),
