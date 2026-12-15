@@ -14,7 +14,8 @@ export const profile = {
   statement: "Models that survive out-of-sample.",
   intro:
     "I build machine learning systems end to end, from the SQL that assembles the data to the model that goes in front of a decision. MSc Data Science at Hochschule Fulda, previously a Computer Science engineering degree and two machine learning internships.",
-  seeking: "Working student and internship roles in applied machine learning or data analysis, in Germany.",
+  seeking:
+    "I’m looking for working student roles and internships in applied machine learning or data analysis in Germany.",
 
   education: [
     {

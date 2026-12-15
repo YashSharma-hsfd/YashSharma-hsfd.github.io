@@ -12,7 +12,7 @@ export function meta(_: Route.MetaArgs) {
     {
       name: "description",
       content:
-        "Data Science MSc at Hochschule Fulda, two machine learning internships, and a background in computer science engineering.",
+        "Hey, i'm yash,  MSc Data Science student at Hochschule Fulda working on applied machine learning and quantitative finance.",
     },
   ]
 }
@@ -22,21 +22,26 @@ export default function About() {
     <>
       <PageHeader
         title={profile.name}
-        summary="I am pursuing an MSc in Data Science at Hochschule Fulda, with a computer science engineering degree behind it and two machine learning internships along the way."
+        summary="I’m pursuing an MSc in Data Science at Hochschule Fulda. My projects span applied machine learning and quantitative finance."
       />
 
       <Prose>
         <p>
-          Most of what I enjoy sits at the two ends of a project that people tend to skip. At the
-          front, the unglamorous work of turning six disconnected production tables into one dataset
-          you can actually trust. At the back, working out whether a result means anything, or
-          whether it is leakage, an overfitted window, or a correlation pointing the wrong way down a
-          causal arrow.
+          I enjoy building datasets from messy sources and testing how well models hold up on unseen
+          data. I pay particular attention to how the data was collected, what information would be
+          available at prediction time, and how much a model improves on a simple baseline.
         </p>
         <p>
-          The <Link to="/work/laser-correction" viewTransition>laser correction project</Link> is the clearest
-          example. The interesting output was not a model that worked. It was establishing, with
-          evidence, that the target was not predictable from the data available.
+          In the{" "}
+          <Link to="/work/laser-correction" viewTransition>
+            laser correction project
+          </Link>
+          , our team combined six production tables and found that our drift model performed worse
+          than a baseline that assumed no change. In my{" "}
+          <Link to="/work/portfolio-optimisation" viewTransition>
+            portfolio optimisation study
+          </Link>
+          , I compared six methods on a held-out year with portfolio weights fixed before the test.
         </p>
 
         <h2>Education</h2>
@@ -76,7 +81,7 @@ export default function About() {
         />
 
         <h2>Contact</h2>
-        <p>The fastest route is email. {profile.seeking}</p>
+        <p>{profile.seeking}</p>
         <div className="mt-5 flex flex-wrap gap-2">
           <LinkButton to={`mailto:${profile.email}`} variant="primary">
             {profile.email}
