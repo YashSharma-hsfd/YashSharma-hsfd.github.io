@@ -24,10 +24,9 @@ export function meta(_: Route.MetaArgs) {
 const record = [
   { k: "Pursuing", v: "MSc Data Science" },
   { k: "At", v: "Hochschule Fulda" },
-  { k: "Since", v: "Apr 2025", mono: true },
   { k: "Before", v: "BTech CSE, RTU" },
-  { k: "Working in", v: "Python · SQL" },
-  { k: "Focus", v: "Applied ML, quant finance" },
+  { k: "Working in", v: "Python · SQL · C++ · LangChain · LlamaIndex" },
+  { k: "Focus", v: "Applied ML, data engineering, generative AI, MLOps and quantitative finance" },
 ]
 
 export default function Home() {
@@ -70,8 +69,8 @@ export default function Home() {
           >
             {record.map((r) => (
               <div key={r.k} className="flex items-baseline justify-between gap-6 border-b py-2.5">
-                <dt className="text-[11px] uppercase tracking-[0.08em] text-muted-foreground">{r.k}</dt>
-                <dd className={r.mono ? "m-0 font-mono tnum text-sm" : "m-0 text-right text-sm"}>{r.v}</dd>
+                <dt className="shrink-0 text-[11px] uppercase tracking-[0.08em] text-muted-foreground">{r.k}</dt>
+                <dd className="m-0 text-right text-sm text-balance">{r.v}</dd>
               </div>
             ))}
             <div className="flex items-baseline justify-between gap-6 border-b py-2.5">

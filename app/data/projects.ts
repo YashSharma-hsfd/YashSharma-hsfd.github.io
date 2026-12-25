@@ -20,7 +20,7 @@ export const projects: Project[] = [
   {
     slug: "knowledge-engine",
     href: "/work/knowledge-engine",
-    name: "Two-Stroke Knowledge Engine",
+    name: "GraphRAG for Two-Stroke Engines",
     title: "Two-Stroke Knowledge Engine",
     summary:
       "Two-stroke engine knowledge lives in scattered PDFs, spreadsheets and forum threads, in two languages. A retrieval-augmented system that answers from them, and refuses when it should.",
@@ -33,7 +33,7 @@ export const projects: Project[] = [
   {
     slug: "laser-correction",
     href: "/work/laser-correction",
-    name: "Laser Correction",
+    name: "Linear Regression for Laser Trimming",
     title: "Laser Correction",
     summary:
       "A sensor manufacturer set the correction on its laser trimming line by operator judgement. We asked whether eight years of production data could set it better.",
@@ -46,7 +46,7 @@ export const projects: Project[] = [
   {
     slug: "portfolio-optimisation",
     href: "/work/portfolio-optimisation",
-    name: "Portfolio Optimisation",
+    name: "Backtesting Six Portfolio Optimisers",
     title: "Six ways to build a portfolio",
     summary:
       "Every optimiser looks good on the window you fitted it to. The only question worth asking is which one still works on a year it has never seen.",
@@ -60,7 +60,7 @@ export const projects: Project[] = [
   {
     slug: "alpha-generation",
     href: "/work/alpha-generation",
-    name: "Alpha Generation",
+    name: "Factor Selection with a Genetic Algorithm",
     title: "Searching for alpha",
     summary:
       "With a few hundred accounting and market factors available, the hard part is not fitting a model. It is deciding which handful of factors to fit it on.",
@@ -73,7 +73,7 @@ export const projects: Project[] = [
   {
     slug: "finance-dashboard",
     href: "/work/finance-dashboard",
-    name: "Finance Dashboard",
+    name: "Monte Carlo Portfolio Dashboard",
     title: "Finance Dashboard",
     summary:
       "Portfolio theory is easier to believe once you can drag the inputs around and watch the frontier move. So I built something you can drag.",

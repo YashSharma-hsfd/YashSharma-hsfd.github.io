@@ -15,7 +15,7 @@ export const posts: Post[] = [
     href: "/writing/anxiety-lifestyle",
     title: "Sleep, caffeine and anxiety in 11,000 records",
     summary:
-      "Average anxiety was 7.14 out of 10 among those who slept five hours or less, versus 3.06 among those who slept more than nine hours. How much sleep contributed to that gap remains open.",
+      "Does the relationship between caffeine intake and anxiety vary with how much people sleep? I analysed 11,000 wellbeing records, comparing anxiety scores across sleep and caffeine intake groups and using correlation analysis to explore how stress and other lifestyle factors relate to anxiety.",
     kind: "Analysis",
     year: "2025",
     method: "EDA · correlation · OLS",
@@ -26,7 +26,7 @@ export const posts: Post[] = [
     href: "/writing/cnn-reproduction",
     title: "Reproducing a bank-marketing CNN",
     summary:
-      "Removing call duration lowered the SMOTE-trained CNN’s F1 from 0.534 to 0.369 on the same 9,043 untouched records. The rerun also tests how balancing the holdout changes the score.",
+      "How well can a bank predict which customers will subscribe to a term deposit before making a marketing call? I reproduced a convolutional neural network (CNN) from a published study and tested how its performance changes when I exclude call duration, a feature available only after the call, and vary the proportion of subscribers in the test data.",
     kind: "Coursework",
     year: "2026",
     method: "1-D CNN · class resampling · SHAP",

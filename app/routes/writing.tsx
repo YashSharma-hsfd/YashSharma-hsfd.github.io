@@ -21,7 +21,7 @@ export default function Writing() {
     <>
       <PageHeader
         title="Writing"
-        summary="Analyses short enough to read in one sitting. Mostly coursework, written up properly because the writing up is where you find out whether you understood it."
+        summary="Short reports on what the data reveals. I use exploratory data analysis and statistical modelling to examine relationships between variables, compare machine learning models on unseen data, and use SHAP values to identify which features drive individual predictions. Each report discusses how study design and data quality shape the conclusions we can draw."
       />
       <Container className="mt-12">
         <WritingIndex posts={posts} />
