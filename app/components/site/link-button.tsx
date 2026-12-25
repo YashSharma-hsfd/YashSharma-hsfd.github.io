@@ -22,6 +22,7 @@ const variants = {
 
 /** Buttons that navigate. Real links, so they work before hydration and open in new tabs. */
 export function LinkButton({ to, children, variant = "outline", external, icon = "none", className, disabled }: Props) {
+  const isDocument = /\.(pdf|pptx?)(?:[?#]|$)/i.test(to)
   const isExternal = external ?? /^(https?:|mailto:|\/pdf\/)/.test(to)
   const Icon = icon === "arrow" ? ArrowUpRight : icon === "file" ? FileText : null
   const cls = cn(base, variants[variant], disabled && "pointer-events-none opacity-50", className)
@@ -31,9 +32,16 @@ export function LinkButton({ to, children, variant = "outline", external, icon =
       {Icon && <Icon className="size-3.5" strokeWidth={1.75} aria-hidden />}
     </>
   )
-  if (isExternal) {
+  if (isDocument || isExternal) {
     return (
-      <a data-slot="link-button" href={to} className={cls} aria-disabled={disabled || undefined} rel="noreferrer">
+      <a
+        data-slot="link-button"
+        href={to}
+        target={isDocument ? "_blank" : undefined}
+        className={cls}
+        aria-disabled={disabled || undefined}
+        rel="noreferrer"
+      >
         {inner}
       </a>
     )

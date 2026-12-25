@@ -35,7 +35,12 @@ export function WritingIndex({ posts, className }: { posts: Post[]; className?: 
         return (
           <li key={post.slug} id={post.slug} className="border-b scroll-mt-20">
             {post.href ? (
-              <Link to={post.href} viewTransition className={cn(cls, "hover:bg-muted/60 focus-visible:bg-muted/60")}>
+              <Link
+                to={post.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(cls, "hover:bg-muted/60 focus-visible:bg-muted/60")}
+              >
                 {body}
               </Link>
             ) : (

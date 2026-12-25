@@ -57,9 +57,6 @@ export default function Home() {
               <LinkButton to="#work" variant="primary" external className="gap-1.5">
                 Selected work <ArrowDown className="size-3.5" strokeWidth={1.75} aria-hidden />
               </LinkButton>
-              <LinkButton to="/pdf/stock-portfolio-report.pdf" icon="file">
-                Read a report
-              </LinkButton>
             </div>
           </div>
 
