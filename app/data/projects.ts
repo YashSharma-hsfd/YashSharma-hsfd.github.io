@@ -5,7 +5,7 @@ export type Project = {
   name: string
   /** Full title used on the project page. */
   title: string
-  /** One sentence that earns the click. */
+  /** Problem and approach shown in the work list and project header. */
   summary: string
   context: string
   year: string
@@ -23,7 +23,7 @@ export const projects: Project[] = [
     name: "GraphRAG for Two-Stroke Engines",
     title: "Two-Stroke Knowledge Engine",
     summary:
-      "Two-stroke engine knowledge lives in scattered PDFs, spreadsheets and forum threads, in two languages. A retrieval-augmented system that answers from them, and refuses when it should.",
+      "How can mechanics find reliable tuning advice when the evidence is scattered across German and English manuals, spreadsheets and forums? We combined keyword and semantic search with a knowledge graph linking engine parts, specifications and procedures so the system can cite sources across documents.",
     context: "HackXplore hackathon, team project",
     year: "2026",
     method: "Hybrid retrieval (BGE-M3 + BM25 → RRF → rerank) · GraphRAG · RAGAS-evaluated",
@@ -36,7 +36,7 @@ export const projects: Project[] = [
     name: "Linear Regression for Laser Trimming",
     title: "Laser Correction",
     summary:
-      "A sensor manufacturer set the correction on its laser trimming line by operator judgement. We asked whether eight years of production data could set it better.",
+      "Can production data help operators set the laser correction needed to reach a sensor’s target resistance? I fitted a linear regression for each resistance group, solved for the setting that would minimise the predicted error, and compared it with operator settings on held-out orders.",
     context: "Hochschule Fulda industry project, team of five",
     year: "2026",
     method: "OLS per resistance group, inverse-solved · MLflow · DVC",
@@ -49,7 +49,7 @@ export const projects: Project[] = [
     name: "Backtesting Six Portfolio Optimisers",
     title: "Six ways to build a portfolio",
     summary:
-      "Every optimiser looks good on the window you fitted it to. The only question worth asking is which one still works on a year it has never seen.",
+      "How do six portfolio optimisation methods compare on unseen market data? I used daily prices for five stocks from 2016 to 2023 to calculate each portfolio’s weights, then held them fixed to compare risk and return in 2024.",
     context: "Applications of Data Science in Finance",
     year: "2025",
     method: "Markowitz, risk parity, CVaR, GA, shrinkage · backtested",
@@ -63,7 +63,7 @@ export const projects: Project[] = [
     name: "Factor Selection with a Genetic Algorithm",
     title: "Searching for alpha",
     summary:
-      "With a few hundred accounting and market factors available, the hard part is not fitting a model. It is deciding which handful of factors to fit it on.",
+      "Which accounting and market factors consistently help explain excess stock returns? I used a genetic algorithm to search hundreds of factors, scored each combination with ordinary least squares regression and tracked how often each factor appeared across repeated runs.",
     context: "Research project, factor investing",
     year: "2025",
     method: "Genetic algorithm over factor subsets · OLS scoring",
@@ -76,7 +76,7 @@ export const projects: Project[] = [
     name: "Monte Carlo Portfolio Dashboard",
     title: "Finance Dashboard",
     summary:
-      "Portfolio theory is easier to believe once you can drag the inputs around and watch the frontier move. So I built something you can drag.",
+      "How does changing the share of each asset in a portfolio affect its risk and expected return? I built a Streamlit dashboard that uses Monte Carlo simulation to plot up to 8,000 possible portfolios and compare allocations from five optimisation methods.",
     context: "Interactive tool, Streamlit",
     year: "2025",
     method: "Monte Carlo frontier · five optimisers · CVaR at 95%",

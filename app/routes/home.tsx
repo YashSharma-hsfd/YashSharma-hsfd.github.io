@@ -119,10 +119,6 @@ export default function Home() {
           <h2 className="measure text-[1.6rem] leading-tight tracking-tight sm:text-[2rem]">
             Open to working student roles and internships in Germany.
           </h2>
-          <p className="mt-4 measure text-muted-foreground">
-            If you are hiring for applied machine learning or data analysis and want to talk through
-            any of the work above, the fastest route is email.
-          </p>
           <div className="mt-6 flex flex-wrap gap-2">
             <LinkButton to={`mailto:${profile.email}`} variant="primary">
               {profile.email}
