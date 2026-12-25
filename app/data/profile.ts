@@ -56,8 +56,11 @@ export const profile = {
   ],
 
   tools: [
-    { group: "Languages", items: ["Python", "SQL"] },
-    { group: "Modelling", items: ["scikit-learn", "PyTorch", "statsmodels", "SciPy"] },
+    { group: "Languages", items: ["Python", "SQL", "C++"] },
+    {
+      group: "Modelling",
+      items: ["scikit-learn", "PyTorch", "TensorFlow", "Keras", "statsmodels", "SciPy", "SHAP"],
+    },
     {
       group: "Methods",
       items: ["Regression", "Classification", "Genetic algorithms", "Reinforcement learning", "Deep learning"],
@@ -65,7 +68,19 @@ export const profile = {
     { group: "MLOps", items: ["MLflow", "DVC", "AutoML", "Git"] },
     { group: "Data", items: ["Supabase", "REST APIs", "pandas", "NumPy"] },
     { group: "Visualisation", items: ["Streamlit", "Plotly", "Matplotlib", "Seaborn"] },
-    { group: "Generative AI", items: ["LangChain", "Hugging Face Transformers"] },
+    {
+      group: "Generative AI",
+      items: [
+        "LangChain",
+        "Hugging Face Transformers",
+        "LlamaIndex",
+        "Mistral",
+        "ChromaDB",
+        "Hybrid retrieval",
+        "GraphRAG",
+        "RAGAS",
+      ],
+    },
     { group: "Spoken", items: ["English", "Hindi", "German (A2)"] },
   ],
 } as const

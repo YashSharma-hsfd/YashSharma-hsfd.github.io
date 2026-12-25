@@ -1,5 +1,4 @@
 import type { Route } from "./+types/about"
-import { Link } from "react-router"
 import { PageHeader } from "~/components/site/page-header"
 import { Prose } from "~/components/site/prose"
 import { MetricTable } from "~/components/site/metric-table"
@@ -22,26 +21,15 @@ export default function About() {
     <>
       <PageHeader
         title={profile.name}
-        summary="I’m pursuing an MSc in Data Science at Hochschule Fulda. My projects span applied machine learning and quantitative finance."
+        summary="I am pursuing an MSc in Data Science at Hochschule Fulda, with a focus on applied machine learning, data engineering, generative AI and quantitative finance."
       />
 
       <Prose>
         <p>
-          I enjoy building datasets from messy sources and testing how well models hold up on unseen
-          data. I pay particular attention to how the data was collected, what information would be
-          available at prediction time, and how much a model improves on a simple baseline.
-        </p>
-        <p>
-          In the{" "}
-          <Link to="/work/laser-correction" viewTransition>
-            laser correction project
-          </Link>
-          , our team combined six production tables and found that our drift model performed worse
-          than a baseline that assumed no change. In my{" "}
-          <Link to="/work/portfolio-optimisation" viewTransition>
-            portfolio optimisation study
-          </Link>
-          , I compared six methods on a held-out year with portfolio weights fixed before the test.
+          My technical strengths include integrating fragmented and heterogeneous data sources into
+          structured, reliable databases, developing machine learning pipelines, and evaluating
+          models through rigorous validation. I pay particular attention to data quality, data
+          leakage, feature engineering, reproducibility and out-of-sample generalisation.
         </p>
 
         <h2>Education</h2>
